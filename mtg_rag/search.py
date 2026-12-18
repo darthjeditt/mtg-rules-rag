@@ -172,3 +172,17 @@ class RuleSearcher:
             SearchResult(self.rules[index]["rule_number"], round(score, 4), self.rules[index]["text"])
             for index, score in ranked[:k]
         ]
+
+
+def load_searcher(db_path, use_embeddings=False):
+    """Load all rules from the SQLite database and build a RuleSearcher."""
+    from mtg_rag import store
+
+    connection = store.connect(db_path)
+    try:
+        rules = store.load_rules(connection)
+    finally:
+        connection.close()
+    if not rules:
+        raise RuntimeError(f"No rules in {db_path}. Run `python -m mtg_rag.ingest <rules file>` first.")
+    return RuleSearcher(rules, use_embeddings=use_embeddings)
