@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MTG Rules RAG</title>
+</head>
+<body>
+  <h1>MTG Rules Q&amp;A</h1>
+  <form id="ask-form">
+    <input id="question" name="q" size="60" placeholder="What can block a creature with flying?" required>
+    <button type="submit">Ask</button>
+  </form>
+  <p id="answer"></p>
+  <ul id="citations"></ul>
+
+  <script>
+    // Calls /ask and shows the answer + the rules it cited
+    document.getElementById("ask-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = document.getElementById("question").value;
+      const response = await fetch("/ask?q=" + encodeURIComponent(question));
+      const data = await response.json();
+      if (!response.ok) {
+        document.getElementById("answer").textContent = "Error: " + JSON.stringify(data.detail);
+        return;
+      }
+      document.getElementById("answer").textContent = data.answer + " (" + data.mode + ")";
+      const list = document.getElementById("citations");
+      list.innerHTML = "";
+      for (const citation of data.citations) {
+        const item = document.createElement("li");
+        item.textContent = citation.rule_number + ": " + citation.text;
+        list.appendChild(item);
+      }
+    });
+  </script>
+</body>
+</html>
