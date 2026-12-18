@@ -1,0 +1,15 @@
+{
+  "note": "Written against tests/fixtures/sample_rules.txt (the real rules file couldn't be downloaded when I built this). Swap in your own file with real rule numbers to evaluate on the full rules.",
+  "questions": [
+    {"question": "How much life does each player start the game with?", "expected": ["100.1"]},
+    {"question": "When do I lose because of my life total?", "expected": ["100.2"]},
+    {"question": "What happens if I need to draw but my library has no cards left?", "expected": ["100.2a"]},
+    {"question": "What are the steps in the combat phase?", "expected": ["506.1"]},
+    {"question": "Can a creature I only just got control of attack this turn?", "expected": ["506.2", "702.10a"]},
+    {"question": "Is a tapped creature allowed to block?", "expected": ["506.2a"]},
+    {"question": "Which creatures are able to block a flyer?", "expected": ["702.9a"]},
+    {"question": "When my trampler gets blocked where does the extra damage go?", "expected": ["702.19b"]},
+    {"question": "Does 1 damage from a deathtouch source kill a big creature?", "expected": ["702.2a"]},
+    {"question": "What does summoning sickness stop and what gets around it?", "expected": ["702.10a"]}
+  ]
+}
