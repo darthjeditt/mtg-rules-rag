@@ -38,3 +38,8 @@ def test_handles_bom_and_windows_line_endings():
     assert [rule["rule_number"] for rule in rules] == ["100.1", "100.1a"]
     assert rules[0]["text"] == "First rule."
     assert rules[0]["section"] == "100. General"
+
+
+def test_chapter_headings_are_not_glued_onto_rules(sample_rules):
+    by_number = {rule["rule_number"]: rule for rule in sample_rules}
+    assert by_number["506.2a"]["text"] == "Tapped creatures can't be declared as attackers or blockers."

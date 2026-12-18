@@ -7,6 +7,8 @@ import urllib.request
 RULE_LINE = re.compile(r"^(\d{3}\.\d+[a-z]?)\.?\s+(.+)$")
 # "100. General" style section headings (the 3 digit ones)
 SECTION_LINE = re.compile(r"^(\d{3})\.\s+(.+)$")
+# "7. Additional Rules" style chapter headings (single digit)
+CHAPTER_LINE = re.compile(r"^\d\.\s+\S")
 
 
 def read_rules_text(source):
@@ -57,6 +59,10 @@ def parse_rules(text):
         section_match = SECTION_LINE.match(line)
         if section_match:
             current_section = f"{section_match.group(1)}. {section_match.group(2).strip()}"
+            continue
+
+        # Chapter headings aren't rules, and they shouldn't get glued onto the last rule either
+        if CHAPTER_LINE.match(line):
             continue
 
         # Anything else after a rule is usually an "Example:" line, so keep it with that rule
