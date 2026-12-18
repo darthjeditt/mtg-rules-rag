@@ -6,27 +6,40 @@
 </head>
 <body>
   <h1>MTG Rules Q&amp;A</h1>
+  <p id="status"></p>
   <form id="ask-form">
     <input id="question" name="q" size="60" placeholder="What can block a creature with flying?" required>
     <button type="submit">Ask</button>
   </form>
   <p id="answer"></p>
+  <h3>Cited rules</h3>
   <ul id="citations"></ul>
 
   <script>
+    // On page load, check /health so people know if they still need to ingest the rules
+    fetch("/health").then((response) => response.json()).then((data) => {
+      const status = document.getElementById("status");
+      if (data.rules_loaded === 0) {
+        status.textContent = "No rules loaded yet. Run: python -m mtg_rag.ingest <rules file> and restart the server.";
+      } else {
+        status.textContent = data.rules_loaded + " rules loaded.";
+      }
+    });
+
     // Calls /ask and shows the answer + the rules it cited
     document.getElementById("ask-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const question = document.getElementById("question").value;
       const response = await fetch("/ask?q=" + encodeURIComponent(question));
       const data = await response.json();
-      if (!response.ok) {
-        document.getElementById("answer").textContent = "Error: " + JSON.stringify(data.detail);
-        return;
-      }
-      document.getElementById("answer").textContent = data.answer + " (" + data.mode + ")";
       const list = document.getElementById("citations");
       list.innerHTML = "";
+      if (!response.ok) {
+        // 503 = no rules loaded, the detail message says what to do
+        document.getElementById("answer").textContent = "Error: " + data.detail;
+        return;
+      }
+      document.getElementById("answer").textContent = data.answer + " (" + data.mode + " mode)";
       for (const citation of data.citations) {
         const item = document.createElement("li");
         item.textContent = citation.rule_number + ": " + citation.text;
