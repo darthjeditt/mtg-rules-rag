@@ -43,6 +43,8 @@ def test_index_page_has_a_form(client):
     response = client.get("/")
     assert response.status_code == 200
     assert "<form" in response.text
+    assert 'id="citations"' in response.text
+    assert "No rules loaded yet" in response.text
 
 
 def test_ingests_at_startup_when_db_is_empty(tmp_path, sample_rules_path):
