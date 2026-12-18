@@ -1,0 +1,65 @@
+Sample Comprehensive Rules
+These are short made-up summaries written for this project's tests. They copy the layout of
+the real rules file but none of its wording.
+
+Contents
+
+1. Game Basics
+100. General
+5. Combat
+506. Combat Overview
+7. Extra Abilities
+702. Keyword Abilities
+Glossary
+Credits
+
+1. Game Basics
+
+100. General
+
+100.1. A game is played between two or more players. Each player brings their own deck and starts on 20 life.
+
+100.2. A player whose life total drops to 0 or less loses the game.
+
+100.2a A player who has to draw a card while their library is empty also loses the game.
+
+5. Combat
+
+506. Combat Overview
+
+506.1. The combat phase has five steps: beginning of combat, declare attackers, declare blockers, combat damage and end of combat.
+
+506.2. A creature can only be declared as an attacker if its controller has controlled it continuously since their most recent turn began.
+
+506.2a Tapped creatures can't be declared as attackers or blockers.
+
+7. Extra Abilities
+
+702. Keyword Abilities
+
+702.2. Deathtouch
+
+702.2a Any nonzero amount of damage dealt to a creature by a source with deathtouch is enough to destroy it.
+
+702.9. Flying
+
+702.9a A creature with flying can't be blocked except by creatures with flying or reach.
+
+702.10. Haste
+
+702.10a A creature with haste ignores summoning sickness, so it can attack and use tap abilities the same turn it comes under your control.
+
+702.19. Trample
+
+702.19a Trample is a static ability that changes how an attacking creature assigns combat damage.
+
+702.19b If an attacking creature with trample is blocked, its controller only needs to assign lethal damage to the blocking creatures and can assign the rest to the player or planeswalker it's attacking.
+Example: A 6/6 creature with trample is blocked by a 2/2. Its controller can assign 2 damage to the blocker and 4 damage to the defending player.
+
+Glossary
+
+Flying
+A keyword ability that limits which creatures can block. See rule 702.9.
+
+Credits
+Written for testing only.
