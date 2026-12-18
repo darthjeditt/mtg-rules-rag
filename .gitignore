@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local data (the rules text is downloaded, not committed)
+data/
+*.db
+*.txt
+!tests/fixtures/*.txt
+!requirements*.txt
